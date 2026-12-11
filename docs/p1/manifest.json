@@ -97,9 +97,128 @@
       "actualStatus": 404
     }
   },
+  "acceptanceAudit": {
+    "runId": "20261211-180028",
+    "evidenceDirectory": "docs/p1/logs/20261211-180028",
+    "criteria": [
+      {
+        "name": "Foundation installs, starts, and builds",
+        "result": "pass",
+        "evidence": [
+          "frozen-install.log in the initial run",
+          "Current development preview returned HTTP 200",
+          "build.log"
+        ]
+      },
+      {
+        "name": "Brand palette and shared button, card, and badge primitives",
+        "result": "pass",
+        "brandTokensMatchRoadmap": {
+          "brandBlue": "#0033cc",
+          "oceanBlue": "#0068a8",
+          "oceanCyan": "#069aaa",
+          "oceanGreen": "#06aa8b",
+          "oceanLime": "#6da804",
+          "oceanYellow": "#ffcb05",
+          "brandBlueHover": "#002699",
+          "brandNavy": "#001760",
+          "iceBlue": "#e1e9ff",
+          "background": "#ffffff"
+        },
+        "gapClosed": "Homepage and not-found calls-to-action now use the shared Button primitive rendered as Next.js links; software status labels use Badge; software cards already use Card.",
+        "browserEvidence": "The first browser check exposed Base UI's native-button warning when rendering a link; the link instances now set nativeButton=false. The final preview logs are warning-free; the homepage was visually inspected and all five status labels rendered through data-slot=badge."
+      },
+      {
+        "name": "Six top-level pages and five software detail pages",
+        "result": "pass",
+        "pages": [
+          "/",
+          "/software",
+          "/architecture",
+          "/applications",
+          "/research",
+          "/about",
+          "/software/seagent",
+          "/software/world-model",
+          "/software/task-allocation",
+          "/software/knowledge-intelligence",
+          "/software/edge-ai"
+        ],
+        "httpEvidence": "routes.log"
+      },
+      {
+        "name": "Five-capability data, fixed slugs, states, and relations",
+        "result": "pass",
+        "evidence": [
+          "src/data/software.ts",
+          "src/types/software.ts",
+          "tests/unit/software.test.ts"
+        ],
+        "unknownSlug": {
+          "path": "/software/not-a-module",
+          "status": 404
+        }
+      },
+      {
+        "name": "Type, lint, test, build, and HTTP evidence",
+        "result": "pass",
+        "logs": {
+          "typecheck": "typecheck.log",
+          "lint": "lint.log",
+          "test": "test.log",
+          "build": "build.log",
+          "routes": "routes.log"
+        }
+      }
+    ],
+    "preview": {
+      "url": "http://127.0.0.1:3100/",
+      "httpStatus": 200,
+      "keptRunningAfterAudit": true,
+      "unknownSlugReturns404": true
+    },
+    "validations": [
+      {
+        "name": "TypeScript",
+        "command": "pnpm typecheck",
+        "exitCode": 0,
+        "log": "typecheck.log"
+      },
+      {
+        "name": "ESLint",
+        "command": "pnpm lint",
+        "exitCode": 0,
+        "log": "lint.log"
+      },
+      {
+        "name": "Unit tests",
+        "command": "pnpm test",
+        "exitCode": 0,
+        "result": "1 test file; 3 tests passed",
+        "log": "test.log"
+      },
+      {
+        "name": "Production build",
+        "command": "pnpm build",
+        "exitCode": 0,
+        "log": "build.log"
+      },
+      {
+        "name": "HTTP routes",
+        "command": "GET all 12 expected pages and GET /software/not-a-module",
+        "exitCode": 0,
+        "result": "12 routes returned 200; unknown software slug returned 404",
+        "log": "routes.log"
+      }
+    ],
+    "git": {
+      "existingCommitPreserved": "a899dd28505a739e20cdd827c13fa8ce7dc6d74e",
+      "rawLogsRemainGitIgnored": true
+    }
+  },
   "notes": [
     "All five capability records remain unverified and demonstrations remain planned; no evidence or research results were fabricated.",
     "ESLint 9.39.5 emitted a package deprecation notice during dependency setup; the installed Next.js ESLint integration and all checks pass.",
-    "P1 stops at the static foundation. Independent acceptance is pending."
+    "P1 remains limited to the static foundation. The user-facing P1 checklist audit completed on 2026-12-11; formal independent acceptance remains with the user."
   ]
 }

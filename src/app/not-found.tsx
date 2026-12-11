@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 export default function NotFound() {
@@ -6,9 +7,14 @@ export default function NotFound() {
       <span className="eyebrow">Page not found</span>
       <h1>This page is outside the current capability map.</h1>
       <p>Check the address or return to the DeepMatrix overview.</p>
-      <Link className="button-link mt-6" href="/">
+      <Button
+        className="mt-6 min-h-11 rounded-xl px-5 hover:bg-[var(--brand-blue-hover)]"
+        nativeButton={false}
+        render={<Link href="/" />}
+        size="lg"
+      >
         Back to overview
-      </Link>
+      </Button>
     </div>
   );
 }

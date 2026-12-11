@@ -187,43 +187,10 @@
 
 .text-link:focus-visible,
 .nav-link:focus-visible,
-.brand-link:focus-visible,
-.button-link:focus-visible {
+.brand-link:focus-visible {
   border-radius: 0.25rem;
   outline: 3px solid color-mix(in srgb, var(--ocean-cyan) 55%, white);
   outline-offset: 3px;
-}
-
-.button-link {
-  display: inline-flex;
-  min-height: 2.8rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  border: 1px solid var(--brand-blue);
-  border-radius: 0.65rem;
-  background: var(--brand-blue);
-  padding: 0.65rem 1rem;
-  color: white;
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background-color 160ms ease, transform 160ms ease;
-}
-
-.button-link:hover {
-  transform: translateY(-1px);
-  background: var(--brand-blue-hover);
-}
-
-.button-link--secondary {
-  border-color: var(--border);
-  background: white;
-  color: var(--brand-navy);
-}
-
-.button-link--secondary:hover {
-  background: var(--ice-blue);
 }
 
 .site-header {

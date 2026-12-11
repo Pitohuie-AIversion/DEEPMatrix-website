@@ -1,4 +1,5 @@
 import type { ImplementationStatus } from "@/types/software";
+import { Badge } from "@/components/ui/badge";
 
 const statusLabels: Record<ImplementationStatus, string> = {
   implemented: "Implemented",
@@ -13,9 +14,12 @@ interface StatusLabelProps {
 
 export function StatusLabel({ status }: StatusLabelProps) {
   return (
-    <span className={`status-label status-label--${status}`}>
+    <Badge
+      className={`status-label status-label--${status}`}
+      variant="outline"
+    >
       <span aria-hidden="true" className="status-label__dot" />
       {statusLabels[status]}
-    </span>
+    </Badge>
   );
 }

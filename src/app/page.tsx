@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { ScenePlaceholder } from "@/components/sections/scene-placeholder";
 import { SoftwareCard } from "@/features/software-matrix/software-card";
 import { cableInspectionStages } from "@/data/applications";
@@ -26,15 +27,23 @@ export default function HomePage() {
               探索面向水下长期作业的智能软件体系。
             </p>
             <div className="hero__actions">
-              <Link className="button-link" href="/software">
+              <Button
+                className="min-h-11 rounded-xl px-5 hover:bg-[var(--brand-blue-hover)]"
+                nativeButton={false}
+                render={<Link href="/software" />}
+                size="lg"
+              >
                 Explore capabilities <ArrowRight size={17} />
-              </Link>
-              <Link
-                className="button-link button-link--secondary"
-                href="/applications"
+              </Button>
+              <Button
+                className="min-h-11 rounded-xl border-border bg-background px-5 text-foreground hover:bg-secondary"
+                nativeButton={false}
+                render={<Link href="/applications" />}
+                size="lg"
+                variant="outline"
               >
                 View application concept
-              </Link>
+              </Button>
             </div>
             <p className="hero__note">
               Static P1 foundation · capability implementation status is
