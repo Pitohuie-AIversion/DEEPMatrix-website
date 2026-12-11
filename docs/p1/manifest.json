@@ -1,0 +1,105 @@
+{
+  "project": "DeepMatrix V3.0",
+  "phase": "P1.1-P1.5",
+  "runId": "20261211-173427",
+  "generatedAt": "2026-12-11",
+  "sourceOfTruth": [
+    "doc/DeepMatrix_V3_Overall_Development_Roadmap.md",
+    "doc/rules.md",
+    "doc/DeepMatrix网站脚本1.0.docx"
+  ],
+  "environment": {
+    "os": "Windows_NT",
+    "node": "v22.24.0",
+    "pnpm": "10.34.10",
+    "git": "2.55.0.windows.5",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "reactThreeFiber": "9.8.2",
+    "drei": "10.7.9",
+    "three": "0.187.0",
+    "gsap": "3.15.1",
+    "xyflowReact": "13.1.0",
+    "vitest": "5.1.2",
+    "eslint": "9.39.5"
+  },
+  "evidenceDirectory": "docs/p1/logs/20261211-173427",
+  "validations": [
+    {
+      "name": "Frozen dependency install",
+      "command": "pnpm install --frozen-lockfile",
+      "exitCode": 0,
+      "log": "frozen-install.log"
+    },
+    {
+      "name": "Strict peer dependency install",
+      "command": "pnpm install --strict-peer-dependencies --frozen-lockfile",
+      "exitCode": 0,
+      "log": "peer-validation.log"
+    },
+    {
+      "name": "TypeScript",
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "log": "typecheck-final.log"
+    },
+    {
+      "name": "ESLint",
+      "command": "pnpm lint",
+      "exitCode": 0,
+      "log": "lint-final.log"
+    },
+    {
+      "name": "Unit tests",
+      "command": "pnpm test",
+      "exitCode": 0,
+      "result": "1 test file; 3 tests passed",
+      "log": "test-final.log"
+    },
+    {
+      "name": "Production build",
+      "command": "pnpm build",
+      "exitCode": 0,
+      "result": "Static pages generated; all five software slugs prerendered",
+      "log": "build-final.log"
+    },
+    {
+      "name": "Development HTTP routes",
+      "command": "pnpm dev --port 3100 --hostname 127.0.0.1",
+      "exitCode": 0,
+      "result": "12 routes returned 200; unknown software slug returned 404; no instant-navigation warning",
+      "logs": [
+        "route-check-final.log",
+        "dev-final.stdout.log",
+        "dev-final.stderr.log"
+      ],
+      "serverStopped": true
+    }
+  ],
+  "routes": {
+    "http200": [
+      "/",
+      "/software",
+      "/software/seagent",
+      "/software/world-model",
+      "/software/task-allocation",
+      "/software/knowledge-intelligence",
+      "/software/edge-ai",
+      "/architecture",
+      "/applications",
+      "/research",
+      "/about",
+      "/icon.svg"
+    ],
+    "unknownSoftwareSlug": {
+      "path": "/software/not-a-module",
+      "expectedStatus": 404,
+      "actualStatus": 404
+    }
+  },
+  "notes": [
+    "All five capability records remain unverified and demonstrations remain planned; no evidence or research results were fabricated.",
+    "ESLint 9.39.5 emitted a package deprecation notice during dependency setup; the installed Next.js ESLint integration and all checks pass.",
+    "P1 stops at the static foundation. Independent acceptance is pending."
+  ]
+}
