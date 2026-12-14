@@ -1,0 +1,44 @@
+{
+  "project": "DeepMatrix V3.0",
+  "phase": "P2",
+  "runId": "20261214-164500",
+  "baseCommit": "a8d1e7656e4d822b01bc30cde4c869fbebd86d84",
+  "developerRun": true,
+  "generatedAt": "2026-12-14",
+  "environment": {
+    "os": "Windows_NT",
+    "node": "v22.24.0",
+    "pnpm": "10.34.10",
+    "git": "2.55.0.windows.5",
+    "next": "16.5.1",
+    "react": "19.3.1"
+  },
+  "scope": ["P2.1 navigation and footer", "P2.2 complete static homepage", "P2.3 static software and content pages", "P2.4 responsive and browser validation"],
+  "validations": [
+    {"name":"Type route generation","command":"pnpm exec next typegen","exitCode":0,"log":"docs/p2/logs/20261214-164500/typegen.log"},
+    {"name":"TypeScript","command":"pnpm exec tsc --noEmit","exitCode":0,"log":"docs/p2/logs/20261214-164500/typecheck.log"},
+    {"name":"ESLint","command":"pnpm lint","exitCode":0,"log":"docs/p2/logs/20261214-164500/lint.log"},
+    {"name":"Vitest","command":"pnpm test","exitCode":0,"result":"2 test files; 6 tests passed","log":"docs/p2/logs/20261214-164500/test.log"},
+    {"name":"Production build","command":"pnpm build","exitCode":0,"log":"docs/p2/logs/20261214-164500/build.log"},
+    {"name":"HTTP route check","command":"GET business and unknown routes on 127.0.0.1:3101","exitCode":0,"result":"11 expected routes returned 200; 2 unknown paths returned 404","log":"docs/p2/logs/20261214-164500/routes.log"}
+  ],
+  "browserChecks": [
+    {"url":"/","viewport":"1440x900","result":"pass","evidence":"docs/p2/screenshots/p2-home-desktop.png","overflow":"none","console":"No P2 component or route warning captured"},
+    {"url":"/software/seagent","viewport":"768x1024","result":"pass","evidence":"docs/p2/screenshots/p2-detail-tablet.png","overflow":"none","console":"No P2 component or route warning captured"},
+    {"url":"/","viewport":"390x844","result":"pass","evidence":"docs/p2/screenshots/p2-home-mobile.png","overflow":"none","menu":"open/close/Escape/link selection verified","console":"Next.js development smooth-scroll warning was observed and resolved with data-scroll-behavior on html"}
+  ],
+  "responsiveRoutesChecked": ["/","/software","/software/seagent","/architecture","/applications","/research","/about"],
+  "service": {
+    "port": 3101,
+    "hostname": "127.0.0.1",
+    "listenerProcessId": 49120,
+    "startedForP2Preview": true,
+    "stoppedBeforeBuild": true,
+    "finalPortClosed": true
+  },
+  "notes": [
+    "P1 was checked from the existing P1 manifest and unit assertions; no independent P1 acceptance report was present.",
+    "No dependencies or shadcn initialization were changed.",
+    "P2 adds no Three.js, React Flow, Supabase, API, playback state, or deployment behavior."
+  ]
+}

@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ScenePlaceholder } from "@/components/sections/scene-placeholder";
+import { StatusLabel } from "@/components/sections/status-label";
 import { SoftwareCard } from "@/features/software-matrix/software-card";
 import { cableInspectionStages } from "@/data/applications";
 import { softwareModules } from "@/data/software";
@@ -33,21 +34,20 @@ export default function HomePage() {
                 render={<Link href="/software" />}
                 size="lg"
               >
-                Explore capabilities <ArrowRight size={17} />
+                探索软件矩阵 <ArrowRight size={17} />
               </Button>
               <Button
                 className="min-h-11 rounded-xl border-border bg-background px-5 text-foreground hover:bg-secondary"
                 nativeButton={false}
-                render={<Link href="/applications" />}
+                render={<Link href="/architecture" />}
                 size="lg"
                 variant="outline"
               >
-                View application concept
+                查看技术架构
               </Button>
             </div>
             <p className="hero__note">
-              Static P1 foundation · capability implementation status is
-              unverified
+              Capability implementation status: unverified until evidence is attached.
             </p>
           </div>
           <ScenePlaceholder />
@@ -89,10 +89,7 @@ export default function HomePage() {
           </div>
           <div className="application-preview">
             <div className="application-preview__copy">
-              <span className="status-label status-label--planned">
-                <span aria-hidden="true" className="status-label__dot" />
-                Planned concept
-              </span>
+              <StatusLabel status="planned" />
               <h3>From a task request to a reviewable record.</h3>
               <p>
                 This sequence is a presentation plan. It does not represent live

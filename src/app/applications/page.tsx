@@ -12,7 +12,7 @@ export default function ApplicationsPage() {
   return (
     <>
       <PageIntro
-        description="The first planned application is subsea cable inspection. P1 provides a static walkthrough outline only; later work may add a deterministic concept animation."
+        description="The first planned application is subsea cable inspection. This page presents a static concept walkthrough, without live control or simulated execution."
         eyebrow="Applications"
         title="Autonomous subsea cable inspection."
       />

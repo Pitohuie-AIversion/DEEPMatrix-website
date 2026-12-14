@@ -6,3 +6,11 @@ export const navigationItems = [
   { href: "/research", label: "Research" },
   { href: "/about", label: "About" },
 ] as const;
+
+export function isNavigationActive(pathname: string, href: string): boolean {
+  if (href === "/") {
+    return pathname === "/";
+  }
+
+  return pathname === href || pathname.startsWith(`${href}/`);
+}

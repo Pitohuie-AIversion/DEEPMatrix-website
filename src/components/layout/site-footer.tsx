@@ -10,8 +10,8 @@ export function SiteFooter() {
           Intelligence Beneath the Surface.
         </p>
         <p>
-          P1 foundation · Static concepts are labeled; unverified capabilities
-          are not presented as implemented.
+          Capabilities and application concepts are clearly labeled where
+          implementation evidence is not yet verified.
         </p>
         <Link className="text-link" href="/about">
           About DeepMatrix
