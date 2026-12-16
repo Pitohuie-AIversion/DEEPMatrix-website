@@ -1,20 +1,19 @@
 import Link from "next/link";
+import { localizedPath, pageCopy, type Locale } from "@/data/i18n";
 
-export function SiteFooter() {
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const copy = pageCopy[locale];
   return (
     <footer className="site-footer">
       <div className="site-shell site-footer__inner">
         <p>
-          <strong>DEEPMATRIX</strong>
+          <strong>DeepMatrix</strong>
           <br />
-          Intelligence Beneath the Surface.
+          {copy.tagline}
         </p>
-        <p>
-          Capabilities and application concepts are clearly labeled where
-          implementation evidence is not yet verified.
-        </p>
-        <Link className="text-link" href="/about">
-          About DeepMatrix
+        <p>{copy.disclosure}</p>
+        <Link className="text-link" href={localizedPath(locale, "/about")}>
+          {copy.about}
         </Link>
       </div>
     </footer>

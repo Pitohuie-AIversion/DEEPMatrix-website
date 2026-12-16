@@ -1,13 +1,16 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { isNavigationActive, navigationItems } from "@/data/navigation";
+import { localizedPath, pageCopy, unprefixedPath, type Locale } from "@/data/i18n";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 
-export function SiteHeader() {
-  const pathname = usePathname();
+export function SiteHeader({ locale, missing }: { locale: Locale; missing?: boolean }) {
+  const pathname = unprefixedPath(usePathname());
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
@@ -55,20 +58,14 @@ export function SiteHeader() {
       }}
     >
       <div className="site-shell site-header__inner">
-        <Link aria-label="DeepMatrix home" className="brand-link" href="/">
-          <span aria-hidden="true" className="brand-mark">
-            <span />
-            <span />
-            <span />
-            <span />
-          </span>
-          <span className="brand-wordmark">DEEPMATRIX</span>
+        <Link aria-label={pageCopy[locale].home} className="brand-link" href={localizedPath(locale, "/")}>
+          <Image src="/images/dpmx.webp" width={440} height={153} alt="" unoptimized />
         </Link>
 
         <button
           aria-controls="mobile-main-navigation"
           aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={mobileOpen ? pageCopy[locale].closeMenu : pageCopy[locale].openMenu}
           className="menu-button"
           onClick={() => setMobileOpen((open) => !open)}
           ref={menuButtonRef}
@@ -78,27 +75,28 @@ export function SiteHeader() {
         </button>
 
         <nav
-          aria-label="Main navigation"
+          aria-label={pageCopy[locale].mainNav}
           className={`site-nav${mobileOpen ? " site-nav--open" : ""}`}
           id="mobile-main-navigation"
         >
           {navigationItems.map((item, index) => {
-            const active = isNavigationActive(pathname, item.href);
+            const active = !missing && isNavigationActive(pathname, item.href);
 
             return (
               <Link
                 aria-current={active ? "page" : undefined}
                 className="nav-link"
-                href={item.href}
+                href={localizedPath(locale, item.href)}
                 key={item.href}
                 onClick={() => setMobileOpen(false)}
                 ref={index === 0 ? firstMobileLinkRef : undefined}
               >
-                {item.label}
+                {item.label[locale]}
               </Link>
             );
           })}
         </nav>
+        <LanguageSwitcher locale={locale} pathname={missing ? "/" : pathname} />
       </div>
     </header>
   );

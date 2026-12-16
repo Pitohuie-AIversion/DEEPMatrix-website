@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   getRelatedModules,
   getSoftwareModule,
+  getSoftwareModules,
+  getSourceLabel,
   softwareModules,
 } from "../../src/data/software";
 
@@ -14,6 +16,19 @@ describe("software capability data", () => {
       "RAG",
       "Edge AI",
     ]);
+  });
+
+  it("distinguishes the Knowledge Intelligence name from the RAG technique", () => {
+    expect(getSoftwareModule("knowledge-intelligence", "en")).toMatchObject({
+      code: "RAG",
+      title: "Knowledge Intelligence",
+      description: expect.stringMatching(/retrieval-augmented generation/i),
+    });
+    expect(getSoftwareModule("knowledge-intelligence", "zh")).toMatchObject({
+      code: "RAG",
+      title: "知识智能",
+      description: expect.stringContaining("检索增强生成"),
+    });
   });
 
   it("uses unique fixed slugs and marks unverified work honestly", () => {
@@ -44,5 +59,51 @@ describe("software capability data", () => {
       ["WM", "TA", "RAG", "Edge AI"],
     );
     expect(getSoftwareModule("not-a-module")).toBeUndefined();
+  });
+
+  it("keeps the same identifiers, source, status and related modules in both locales", () => {
+    const english = getSoftwareModules("en");
+    const chinese = getSoftwareModules("zh");
+    expect(english.map(({ slug }) => slug)).toEqual(chinese.map(({ slug }) => slug));
+
+    for (const capability of english) {
+      const translated = getSoftwareModule(capability.slug, "zh");
+      expect(translated).toMatchObject({
+        id: capability.id,
+        code: capability.code,
+        contentSource: capability.contentSource,
+        evidence: capability.evidence,
+        implementationStatus: capability.implementationStatus,
+        demonstrationType: capability.demonstrationType,
+        relatedModules: capability.relatedModules,
+      });
+
+      for (const locale of ["en", "zh"] as const) {
+        const related = getRelatedModules(capability, locale);
+        expect(related.map(({ code }) => code)).toEqual(capability.relatedModules);
+        for (const item of related) {
+          expect(item).toEqual(getSoftwareModule(item.slug, locale));
+        }
+      }
+    }
+  });
+
+  it("localizes descriptions, workflow steps and source labels in every detail", () => {
+    for (const locale of ["en", "zh"] as const) {
+      for (const capability of getSoftwareModules(locale)) {
+        const copy = [
+          capability.subtitle,
+          capability.description,
+          ...capability.inputs,
+          ...capability.processing,
+          ...capability.outputs,
+          getSourceLabel(capability.contentSource, locale),
+        ];
+        for (const line of copy) {
+          expect(line.trim()).not.toBe("");
+          expect(/\p{Script=Han}/u.test(line)).toBe(locale === "zh");
+        }
+      }
+    }
   });
 });
