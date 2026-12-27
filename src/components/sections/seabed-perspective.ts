@@ -1,4 +1,4 @@
-import { CanvasTexture, LinearFilter, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Scene, SRGBColorSpace, WebGLRenderer } from "three";
+import { LinearFilter, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Scene, SRGBColorSpace, Texture, WebGLRenderer } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 export function mountPerspective(canvas: HTMLCanvasElement, image: HTMLImageElement) {
@@ -6,13 +6,8 @@ export function mountPerspective(canvas: HTMLCanvasElement, image: HTMLImageElem
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0x08172a);
   const scene = new Scene();
-  const textureCanvas = document.createElement("canvas");
-  textureCanvas.width = image.naturalWidth;
-  textureCanvas.height = image.naturalHeight;
-  const textureContext = textureCanvas.getContext("2d");
-  if (!textureContext) throw new Error("Unable to create the seabed texture canvas.");
-  textureContext.drawImage(image, 0, 0);
-  const texture = new CanvasTexture(textureCanvas);
+  // The caller has already decoded the poster. Upload it without a second bitmap.
+  const texture = new Texture(image);
   texture.colorSpace = SRGBColorSpace;
   texture.generateMipmaps = false;
   texture.minFilter = LinearFilter;
@@ -35,9 +30,13 @@ export function mountPerspective(canvas: HTMLCanvasElement, image: HTMLImageElem
   controls.saveState();
 
   const draw = () => renderer.render(scene, camera);
+  let lastWidth = 0;
+  let lastHeight = 0;
   const resize = () => {
     const { width, height } = canvas.getBoundingClientRect();
-    if (!width || !height) return;
+    if (!width || !height || (width === lastWidth && height === lastHeight)) return;
+    lastWidth = width;
+    lastHeight = height;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
